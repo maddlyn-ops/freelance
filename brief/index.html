@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Brief — Madd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --copper: #743d1e;
+    --copper-soft: rgba(116, 61, 30, 0.08);
+    --copper-line: rgba(116, 61, 30, 0.18);
+    --cream: #f8dbb3;
+    --cream-soft: #fbeacf;
+    --ink: #0e1011;
+    --ink-soft: #3a3733;
+    --paper: #ffffff;
+    --mute: #847a6e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+  em { font-style: italic; }
+
+  /* — Header */
+  header {
+    border-bottom: 1px solid var(--copper-line);
+    padding: 22px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 10;
+    backdrop-filter: saturate(180%) blur(8px);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .logo .meta {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--mute);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-left: 14px;
+  }
+  .availability {
+    font-size: 12px;
+    color: var(--copper);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .availability::before {
+    content: "";
+    width: 7px; height: 7px;
+    background: var(--copper);
+    border-radius: 50%;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* — Hero */
+  .hero {
+    background: var(--cream);
+    padding: 96px 36px 88px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--copper);
+    letter-spacing: 0.12em;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 500;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--copper);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6.5vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 36px;
+    max-width: 880px;
+    animation: fadeUp 0.9s ease 0.25s both;
+  }
+  h1 em { color: var(--copper); font-weight: 400; }
+  .hero p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    line-height: 1.6;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+  .hero p + p { margin-top: 14px; animation-delay: 0.5s; }
+  .hero-meta {
+    margin-top: 48px;
+    display: flex;
+    gap: 56px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.9s ease 0.6s both;
+  }
+  .hero-meta div { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--copper);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .hero-meta .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* — Form */
+  .form-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 36px 96px;
+  }
+
+  section {
+    border-top: 1px solid var(--copper-line);
+    padding: 72px 0 56px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 56px;
+  }
+  section:first-of-type { border-top: none; padding-top: 80px; }
+
+  .section-head {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    height: fit-content;
+  }
+  .section-num {
+    font-size: 11px;
+    color: var(--copper);
+    margin-bottom: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .section-title em { color: var(--copper); }
+
+  .fields { display: flex; flex-direction: column; gap: 36px; }
+
+  /* — Field */
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  label {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  label .req { color: var(--copper); margin-left: 3px; }
+  .help {
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 1.5;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="date"],
+  textarea,
+  select {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--copper-line);
+    padding: 12px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    width: 100%;
+    transition: border-color 0.2s ease;
+    border-radius: 0;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 96px;
+    line-height: 1.55;
+  }
+  select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%23743d1e' stroke-width='1.2'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 12px;
+    padding-right: 24px;
+    cursor: pointer;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-bottom-color: var(--copper);
+    border-bottom-width: 1.5px;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--mute);
+    opacity: 0.55;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* — Checkbox grid */
+  .checkgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid var(--copper-line);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: transparent;
+    user-select: none;
+    border-radius: 2px;
+  }
+  .check:hover { border-color: var(--copper); }
+  .check input {
+    appearance: none;
+    width: 15px; height: 15px;
+    border: 1px solid var(--copper-line);
+    background: var(--paper);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+    border-radius: 2px;
+  }
+  .check input:checked {
+    background: var(--copper);
+    border-color: var(--copper);
+  }
+  .check input:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px; top: 1px;
+    width: 5px; height: 9px;
+    border: solid var(--paper);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .check:has(input:checked) {
+    background: var(--copper-soft);
+    border-color: var(--copper);
+  }
+  .check span { font-size: 14px; line-height: 1.3; color: var(--ink); }
+
+  /* — Radio segmented */
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1px solid var(--copper-line);
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .seg label {
+    padding: 11px 20px;
+    border-right: 1px solid var(--copper-line);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.15s ease;
+    color: var(--ink);
+  }
+  .seg label:last-child { border-right: none; }
+  .seg input { display: none; }
+  .seg label:has(input:checked) {
+    background: var(--copper);
+    color: var(--paper);
+  }
+  .seg label:hover:not(:has(input:checked)) {
+    background: var(--copper-soft);
+  }
+
+  /* — Submit */
+  .submit-wrap {
+    border-top: 1px solid var(--copper-line);
+    padding: 72px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .submit-note {
+    font-size: 14px;
+    color: var(--mute);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  button.send {
+    background: var(--copper);
+    color: var(--paper);
+    border: none;
+    padding: 22px 44px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    letter-spacing: -0.005em;
+    border-radius: 2px;
+    font-style: italic;
+  }
+  button.send:hover {
+    background: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(116, 61, 30, 0.18);
+  }
+  button.send .arrow {
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 17px;
+    transition: transform 0.25s ease;
+  }
+  button.send:hover .arrow { transform: translateX(5px); }
+
+  /* — Footer */
+  footer {
+    background: var(--cream);
+    padding: 40px 36px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  footer .name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--copper);
+  }
+  footer a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--copper-line); padding-bottom: 1px; }
+  footer a:hover { color: var(--copper); border-bottom-color: var(--copper); }
+
+  /* — Validation */
+  .field.error input,
+  .field.error textarea,
+  .field.error select { border-bottom-color: var(--copper); border-bottom-width: 1.5px; }
+  .field.error .err-msg {
+    font-size: 12px;
+    color: var(--copper);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .err-msg { display: none; }
+  .field.error .err-msg { display: block; }
+
+  /* — Mobile */
+  @media (max-width: 760px) {
+    header { padding: 16px 22px; }
+    .logo { font-size: 16px; }
+    .logo .meta { display: none; }
+    .availability { font-size: 11px; }
+    .hero { padding: 56px 22px 56px; }
+    .hero-meta { gap: 32px; margin-top: 36px; }
+    .hero-meta .value { font-size: 19px; }
+    .form-wrap { padding: 0 22px 64px; }
+    section {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 56px 0 40px;
+    }
+    section:first-of-type { padding-top: 56px; }
+    .section-head { position: static; }
+    .section-title { font-size: 24px; }
+    .field-row { grid-template-columns: 1fr; gap: 32px; }
+    .checkgrid { grid-template-columns: 1fr 1fr; }
+    button.send {
+      width: 100%;
+      justify-content: space-between;
+      padding: 20px 28px;
+    }
+    .seg { width: 100%; }
+    .seg label { flex: 1; text-align: center; padding: 12px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    Madd<span class="meta">Brief client</span>
+  </div>
+  <div class="availability">Disponible</div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Brief — projet web</div>
+    <h1>Avant de bâtir, <em>racontons</em>&nbsp;votre projet.</h1>
+    <p>Ce questionnaire prend environ <strong>15 minutes</strong>. Il n'y a pas de mauvaise réponse — l'objectif est juste que je comprenne votre univers, vos intentions, et ce qui vous fera dire « c'est exactement ça » en découvrant votre site.</p>
+    <p>Pas de jargon, pas de pression. Si vous ne savez pas, écrivez-le tel quel — on en parlera ensemble.</p>
+    <div class="hero-meta">
+      <div>
+        <span class="label">Durée</span>
+        <span class="value">~15 minutes</span>
+      </div>
+      <div>
+        <span class="label">Réponse</span>
+        <span class="value">sous 48&nbsp;h</span>
+      </div>
+      <div>
+        <span class="label">Sections</span>
+        <span class="value">Sept</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form class="form-wrap" id="briefForm" novalidate>
+
+  <!-- 01 — VOUS -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">01 — Vous</div>
+      <div class="section-title">Faisons <em>connaissance</em></div>
+    </div>
+    <div class="fields">
+      <div class="field-row">
+        <div class="field" data-required>
+          <label>Prénom & nom <span class="req">*</span></label>
+          <input type="text" name="nom" placeholder="Camille Dupont">
+          <div class="err-msg">Champ requis</div>
+        </div>
+        <div class="field" data-required>
+          <label>Email <span class="req">*</span></label>
+          <input type="email" name="email" placeholder="camille@studio.com">
+          <div class="err-msg">Email valide requis</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Téléphone</label>
+        <input type="tel" name="tel" placeholder="+33 6 12 34 56 78">
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — ACTIVITÉ -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">02 — Activité</div>
+      <div class="section-title">Votre <em>métier</em>, en clair</div>
+    </div>
+    <div class="fields">
+      <div class="field-row">
+        <div class="field">
+          <label>Nom de l'entreprise / projet</label>
+          <input type="text" name="entreprise" placeholder="Studio Untel">
+        </div>
+        <div class="field">
+          <label>Site actuel (si existant)</label>
+          <input type="url" name="siteActuel" placeholder="https://…">
+        </div>
+      </div>
+      <div class="field">
+        <label>En une phrase, qu'est-ce que vous faites ?</label>
+        <div class="help">Comme si vous l'expliquiez à quelqu'un que vous rencontrez pour la première fois.</div>
+        <input type="text" name="activite" placeholder="J'accompagne les jeunes parents dans la réalisation de…">
+      </div>
+      <div class="field">
+        <label>Vos clients : qui sont-ils ?</label>
+        <div class="help">Âge, profession, sensibilités, ce qu'ils cherchent. Soyez concret·e.</div>
+        <textarea name="clients" placeholder="Des familles parisiennes 30-45 ans, sensibles à la qualité, peu de temps…"></textarea>
+      </div>
+      <div class="field">
+        <label>Ce qui vous rend différent·e</label>
+        <div class="help">Ce que vous faites mieux, ou autrement, que les autres dans votre domaine.</div>
+        <textarea name="difference" placeholder="Mon approche, ma méthode, mon histoire…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — INTENTION -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">03 — Intention</div>
+      <div class="section-title">Pourquoi ce <em>site</em>, maintenant</div>
+    </div>
+    <div class="fields">
+      <div class="field" data-required>
+        <label>Pourquoi un (nouveau) site ? <span class="req">*</span></label>
+        <div class="help">Qu'est-ce qui vous pousse à entreprendre ce projet aujourd'hui ?</div>
+        <textarea name="pourquoi" placeholder="Mon site actuel ne reflète plus mon positionnement / je me lance / je veux…"></textarea>
+        <div class="err-msg">Champ requis</div>
+      </div>
+      <div class="field">
+        <label>Que doivent faire les visiteurs en arrivant ?</label>
+        <div class="help">Cochez tout ce qui s'applique. L'action prioritaire sera précisée juste après.</div>
+        <div class="checkgrid">
+          <label class="check"><input type="checkbox" name="actions" value="Me contacter"><span>Me contacter</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Prendre rendez-vous"><span>Prendre rendez-vous</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Acheter / réserver"><span>Acheter / réserver</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Découvrir mon univers"><span>Découvrir mon univers</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Voir mon portfolio"><span>Voir mon portfolio</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Lire mon blog"><span>Lire mon blog</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="S'inscrire à la newsletter"><span>Newsletter</span></label>
+          <label class="check"><input type="checkbox" name="actions" value="Télécharger une ressource"><span>Télécharger un doc</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>L'action <strong>la plus importante</strong></label>
+        <div class="help">Si vous ne deviez en garder qu'une seule.</div>
+        <input type="text" name="actionPrincipale" placeholder="Prendre rendez-vous via Calendly">
+      </div>
+      <div class="field">
+        <label>Comment saurez-vous que votre site est un succès, dans 6 mois ?</label>
+        <div class="help">Concrètement : nombre de demandes, qualité des prospects, fierté de partager le lien…</div>
+        <textarea name="succes"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — CONTENU -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">04 — Contenu</div>
+      <div class="section-title">Ce qu'il y aura <em>dedans</em></div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label>Pages souhaitées</label>
+        <div class="help">On affinera ensemble. Pour l'instant, indiquez tout ce qui vous semble utile.</div>
+        <div class="checkgrid">
+          <label class="check"><input type="checkbox" name="pages" value="Accueil"><span>Accueil</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="À propos"><span>À propos</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Services / Offres"><span>Services / Offres</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Portfolio / Projets"><span>Portfolio / Projets</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Boutique"><span>Boutique</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Blog / Journal"><span>Blog / Journal</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Contact"><span>Contact</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="FAQ"><span>FAQ</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Témoignages"><span>Témoignages</span></label>
+          <label class="check"><input type="checkbox" name="pages" value="Mentions légales"><span>Mentions légales</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Autres pages, en propre ?</label>
+        <input type="text" name="autresPages" placeholder="Page presse, manifeste, équipe…">
+      </div>
+      <div class="field">
+        <label>Avez-vous déjà du contenu prêt ?</label>
+        <div class="help">Textes, photos, vidéos.</div>
+        <div class="seg">
+          <label><input type="radio" name="contenuPret" value="Oui, tout">Oui, tout</label>
+          <label><input type="radio" name="contenuPret" value="Partiellement">Partiellement</label>
+          <label><input type="radio" name="contenuPret" value="Non, rien encore">Rien encore</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Souhaitez-vous de l'aide pour la rédaction ou les visuels ?</label>
+        <div class="seg">
+          <label><input type="radio" name="aideContenu" value="Rédaction">Rédaction</label>
+          <label><input type="radio" name="aideContenu" value="Photos / visuels">Visuels</label>
+          <label><input type="radio" name="aideContenu" value="Les deux">Les deux</label>
+          <label><input type="radio" name="aideContenu" value="Non">Non</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — STYLE -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">05 — Style</div>
+      <div class="section-title">L'<em>univers</em> visuel</div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label>Trois sites que vous aimez, et pourquoi</label>
+        <div class="help">Pas forcément dans votre domaine. Collez les liens et expliquez ce qui vous attire (typographie, calme, photos, ambiance…).</div>
+        <textarea name="inspirations" placeholder="1. https://… — j'aime…&#10;2. https://… — j'aime…&#10;3. https://… — j'aime…" style="min-height:120px;"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Trois mots qui décrivent l'ambiance souhaitée</label>
+          <div class="help">Adjectifs ou sensations.</div>
+          <input type="text" name="motsAmbiance" placeholder="Calme — élégant — précis">
+        </div>
+        <div class="field">
+          <label>Trois mots à éviter</label>
+          <div class="help">Ce qui ne doit surtout pas en ressortir.</div>
+          <input type="text" name="motsEviter" placeholder="Criard — corporate — froid">
+        </div>
+      </div>
+      <div class="field">
+        <label>Charte graphique existante ?</label>
+        <div class="seg">
+          <label><input type="radio" name="charte" value="Complète">Complète</label>
+          <label><input type="radio" name="charte" value="Logo seulement">Logo seul</label>
+          <label><input type="radio" name="charte" value="Aucune">Aucune</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Couleurs ou typographies que vous appréciez</label>
+        <div class="help">Si vous avez déjà une charte, décrivez-la. Sinon, dites simplement ce qui vous parle.</div>
+        <textarea name="couleursTypos" placeholder="J'ai un beige cassé et un noir profond / je n'ai aucune idée mais j'aime les couleurs terreuses…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — FONCTIONS -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">06 — Fonctions</div>
+      <div class="section-title">Ce que le site doit <em>faire</em></div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label>Fonctionnalités envisagées</label>
+        <div class="help">Cochez ce qui s'applique. Si vous hésitez, cochez quand même : on tranchera ensemble.</div>
+        <div class="checkgrid">
+          <label class="check"><input type="checkbox" name="fonctions" value="Boutique en ligne"><span>Boutique en ligne</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Prise de RDV / Calendly"><span>Prise de RDV</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Réservation"><span>Réservation</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Multilingue"><span>Multilingue</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Newsletter"><span>Newsletter</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Blog éditorial"><span>Blog éditorial</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Espace membre"><span>Espace membre</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Formulaire avancé"><span>Formulaire avancé</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Animations soignées"><span>Animations soignées</span></label>
+          <label class="check"><input type="checkbox" name="fonctions" value="Intégrations Instagram"><span>Instagram</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Précisions ou besoins particuliers ?</label>
+        <textarea name="precisionsFonctions" placeholder="Je vends 12 produits artisanaux, je dois pouvoir gérer le stock moi-même…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — CADRE -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">07 — Cadre</div>
+      <div class="section-title">Le <em>concret</em> du projet</div>
+    </div>
+    <div class="fields">
+      <div class="field-row">
+        <div class="field">
+          <label>Budget envisagé</label>
+          <div class="help">Indicatif. Aucune réponse n'est éliminatoire.</div>
+          <select name="budget">
+            <option value="">Choisir…</option>
+            <option value="< 3 000 €">moins de 3 000 €</option>
+            <option value="3 000 – 6 000 €">3 000 – 6 000 €</option>
+            <option value="6 000 – 10 000 €">6 000 – 10 000 €</option>
+            <option value="10 000 – 20 000 €">10 000 – 20 000 €</option>
+            <option value="> 20 000 €">plus de 20 000 €</option>
+            <option value="À définir ensemble">À définir ensemble</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mise en ligne souhaitée</label>
+          <input type="text" name="deadline" placeholder="Avant juin / dès que possible / pas de date…">
+        </div>
+      </div>
+      <div class="field">
+        <label>Disponibilité pour échanger et valider les étapes</label>
+        <div class="help">Un projet web demande des allers-retours. Quel rythme vous convient ?</div>
+        <div class="seg">
+          <label><input type="radio" name="dispo" value="1 point/sem">1 point / sem.</label>
+          <label><input type="radio" name="dispo" value="1 point/2 sem">Tous les 15 j.</label>
+          <label><input type="radio" name="dispo" value="Asynchrone">Asynchrone</label>
+          <label><input type="radio" name="dispo" value="On verra">On verra</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Quelque chose qu'on n'a pas abordé et que vous voulez me dire ?</label>
+        <div class="help">Une crainte, une obsession, une référence intime, un détail qui change tout. Tout est utile.</div>
+        <textarea name="autres" style="min-height:120px;"></textarea>
+      </div>
+      <div class="field">
+        <label>Comment m'avez-vous trouvée ?</label>
+        <div class="help">Optionnel — purement par curiosité de ma part.</div>
+        <input type="text" name="source" placeholder="Recommandation, Instagram, recherche Google…">
+      </div>
+    </div>
+  </section>
+
+  <div class="submit-wrap">
+    <p class="submit-note">En cliquant sur envoyer, votre application mail s'ouvrira avec le brief pré-rempli. Vous n'aurez plus qu'à cliquer sur « envoyer » pour finaliser. Réponse sous 48&nbsp;h.</p>
+    <button type="button" class="send" id="sendBtn">
+      Envoyer mon brief
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+</form>
+
+<footer>
+  <span class="name">Madd</span> — studio de design produit & web · <a href="mailto:hello@maddlynfuzier.com">hello@maddlynfuzier.com</a>
+</footer>
+
+<script>
+  const form = document.getElementById('briefForm');
+  const btn = document.getElementById('sendBtn');
+
+  function validate() {
+    let ok = true;
+    form.querySelectorAll('.field').forEach(f => f.classList.remove('error'));
+    form.querySelectorAll('[data-required]').forEach(field => {
+      const inp = field.querySelector('input, textarea, select');
+      const v = (inp.value || '').trim();
+      if (!v) { field.classList.add('error'); ok = false; }
+      else if (inp.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+        field.classList.add('error'); ok = false;
+      }
+    });
+    return ok;
+  }
+
+  function collect() {
+    const fd = new FormData(form);
+    const data = {};
+    for (const [k, v] of fd.entries()) {
+      if (data[k]) {
+        data[k] = Array.isArray(data[k]) ? [...data[k], v] : [data[k], v];
+      } else {
+        data[k] = v;
+      }
+    }
+    return data;
+  }
+
+  function formatBody(d) {
+    const get = (k, fb = '—') => {
+      const v = d[k];
+      if (!v) return fb;
+      return Array.isArray(v) ? v.join(', ') : v;
+    };
+
+    const sections = [
+      ['01 — VOUS',
+        ['Nom', get('nom')],
+        ['Email', get('email')],
+        ['Téléphone', get('tel')],
+      ],
+      ['02 — ACTIVITÉ',
+        ['Entreprise / projet', get('entreprise')],
+        ['Site actuel', get('siteActuel')],
+        ['Activité (1 phrase)', get('activite')],
+        ['Clients', get('clients')],
+        ['Différence', get('difference')],
+      ],
+      ['03 — INTENTION',
+        ['Pourquoi ce site', get('pourquoi')],
+        ['Actions visiteurs', get('actions')],
+        ['Action principale', get('actionPrincipale')],
+        ['Définition du succès', get('succes')],
+      ],
+      ['04 — CONTENU',
+        ['Pages souhaitées', get('pages')],
+        ['Autres pages', get('autresPages')],
+        ['Contenu prêt', get('contenuPret')],
+        ['Aide rédaction / visuels', get('aideContenu')],
+      ],
+      ['05 — STYLE',
+        ['Inspirations', get('inspirations')],
+        ['Mots ambiance', get('motsAmbiance')],
+        ['Mots à éviter', get('motsEviter')],
+        ['Charte graphique', get('charte')],
+        ['Couleurs / typos', get('couleursTypos')],
+      ],
+      ['06 — FONCTIONS',
+        ['Fonctionnalités', get('fonctions')],
+        ['Précisions', get('precisionsFonctions')],
+      ],
+      ['07 — CADRE',
+        ['Budget', get('budget')],
+        ['Mise en ligne', get('deadline')],
+        ['Disponibilité', get('dispo')],
+        ['Notes libres', get('autres')],
+        ['Source', get('source')],
+      ],
+    ];
+
+    let out = `Bonjour Maddlyn,\n\nVoici mon brief pour mon projet de site.\n\n`;
+    out += `─────────────────────\n\n`;
+    sections.forEach(s => {
+      const [title, ...rows] = s;
+      out += `${title}\n\n`;
+      rows.forEach(([label, val]) => {
+        out += `▸ ${label} :\n${val}\n\n`;
+      });
+      out += `─────────────────────\n\n`;
+    });
+    out += `Brief envoyé depuis le formulaire Madd.\n`;
+    return out;
+  }
+
+  btn.addEventListener('click', () => {
+    if (!validate()) {
+      const firstError = form.querySelector('.field.error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const data = collect();
+    const subject = `Brief site — ${data.nom || 'nouveau prospect'}${data.entreprise ? ' (' + data.entreprise + ')' : ''}`;
+    const body = formatBody(data);
+    const url = `mailto:hello@maddlynfuzier.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = url;
+  });
+
+  form.querySelectorAll('input, textarea, select').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const f = inp.closest('.field');
+      if (f) f.classList.remove('error');
+    });
+  });
+</script>
+
+</body>
+</html>
